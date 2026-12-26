@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | CampusPulse</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="<%= currentUser ? 'with-sidebar' : '' %>">
+  <header class="<%= currentUser ? 'sidebar' : 'topbar' %>">
+    <a class="logo" href="/">Campus<span>Pulse</span></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav>
+      <a href="/">Home</a>
+      <% if (currentUser) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/issues">All issues</a>
+        <a href="/issues/new">Report an issue</a>
+        <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+        <form method="post" action="/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="link-btn">Logout</button>
+        </form>
+        <small class="who"><%= currentUser.name %> (<%= currentUser.role %>)</small>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a class="btn" href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>
+    <% if (flash) { %><div class="flash <%= flash.type %>" role="status"><%= flash.message %></div><% } %>

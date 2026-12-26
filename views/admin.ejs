@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<h1>Admin dashboard</h1>
+<section class="stats">
+  <div class="card stat"><strong><%= stats.total %></strong>Total</div>
+  <div class="card stat"><strong><%= stats.pending %></strong>Pending</div>
+  <div class="card stat"><strong><%= stats.active %></strong>Being worked on</div>
+  <div class="card stat"><strong><%= stats.resolved %></strong>Resolved</div>
+</section>
+
+<h2>Open issues</h2>
+<div class="card table-wrap">
+  <table>
+    <tr><th>Issue</th><th>Status</th><th>Priority</th><th>Assigned to</th></tr>
+    <% issues.forEach(i => { %>
+      <tr>
+        <td><a href="/issues/<%= i.id %>"><%= i.title %></a></td>
+        <td><span class="badge <%= i.status %>"><%= statusLabels[i.status] %></span></td>
+        <td><%= i.priority %></td>
+        <td><%= i.assignee_name || 'Not assigned' %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<h2>Users and staff</h2>
+<div class="card table-wrap">
+  <table>
+    <tr><th>Name</th><th>Email</th><th>Open work</th><th>Role</th></tr>
+    <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.name %></td>
+        <td><%= u.email %></td>
+        <td><%= u.workload %></td>
+        <td>
+          <% if (u.role === 'admin') { %>admin<% } else { %>
+            <form class="row" method="post" action="/admin/users/<%= u.id %>/role">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <select name="role" aria-label="Role">
+                <option value="student" <%= u.role === 'student' ? 'selected' : '' %>>student</option>
+                <option value="staff" <%= u.role === 'staff' ? 'selected' : '' %>>staff</option>
+              </select>
+              <button class="btn">Save</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+<%- include('partials/footer') %>

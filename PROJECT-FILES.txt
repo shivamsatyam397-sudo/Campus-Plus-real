@@ -1,0 +1,30 @@
+CampusPulse - 24 files (har file ko isi path par rakhein)
+
+package.json
+.env.example
+.gitignore
+README.md
+PROJECT-FILES.txt
+
+backend/db.js
+backend/middleware.js
+backend/server.js
+
+views/partials/header.ejs
+views/partials/footer.ejs
+views/partials/issue-card.ejs
+views/home.ejs
+views/register.ejs
+views/login.ejs
+views/dashboard.ejs
+views/issues.ejs
+views/new-issue.ejs
+views/issue-detail.ejs
+views/admin.ejs
+views/error.ejs
+
+public/css/style.css
+public/js/app.js
+
+data/.gitkeep        (khaali file)
+uploads/.gitkeep     (khaali file)

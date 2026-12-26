@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Campus problems, reported and resolved.</h1>
+  <p>Report classroom, Wi-Fi, electricity, water, library and lab issues, and track every step.</p>
+  <a class="btn big" href="/issues/new">Report an Issue</a>
+</section>
+
+<section class="stats">
+  <div class="card stat"><strong><%= stats.total %></strong>Total reported</div>
+  <div class="card stat"><strong><%= stats.pending %></strong>Pending</div>
+  <div class="card stat"><strong><%= stats.active %></strong>Being worked on</div>
+  <div class="card stat"><strong><%= stats.resolved %></strong>Resolved</div>
+</section>
+
+<h2>Latest issues</h2>
+<div class="grid">
+  <% latestIssues.forEach(issue => { %><%- include('partials/issue-card', { issue }) %><% }) %>
+</div>
+<% if (!latestIssues.length) { %><p class="muted">No issues reported yet.</p><% } %>
+<%- include('partials/footer') %>

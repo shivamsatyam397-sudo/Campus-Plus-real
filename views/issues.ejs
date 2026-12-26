@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<h1>Campus issues</h1>
+<form class="card filters" method="get" action="/issues">
+  <input name="search" placeholder="Search title or location" value="<%= filters.search %>" aria-label="Search">
+  <select name="status" aria-label="Status">
+    <option value="">All statuses</option>
+    <% Object.entries(statusLabels).forEach(([value, label]) => { %>
+      <option value="<%= value %>" <%= filters.status === value ? 'selected' : '' %>><%= label %></option>
+    <% }) %>
+  </select>
+  <select name="category" aria-label="Category">
+    <option value="">All categories</option>
+    <% categories.forEach(c => { %>
+      <option <%= filters.category === c ? 'selected' : '' %>><%= c %></option>
+    <% }) %>
+  </select>
+  <button class="btn">Filter</button>
+</form>
+<div class="grid">
+  <% issues.forEach(issue => { %><%- include('partials/issue-card', { issue }) %><% }) %>
+</div>
+<% if (!issues.length) { %><p class="muted">No matching issues.</p><% } %>
+<%- include('partials/footer') %>

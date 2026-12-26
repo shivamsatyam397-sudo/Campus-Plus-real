@@ -1,0 +1,9 @@
+<article class="card issue">
+  <div class="row">
+    <span class="badge <%= issue.status %>"><%= statusLabels[issue.status] %></span>
+    <span class="badge priority-<%= issue.priority %>"><%= issue.priority %></span>
+  </div>
+  <h3><a href="/issues/<%= issue.id %>"><%= issue.title %></a></h3>
+  <p class="muted"><%= issue.category %> &middot; <%= issue.location %></p>
+  <p class="muted small"><%= formatDate(issue.created_at) %> &middot; <%= issue.support_count %> support</p>
+</article>

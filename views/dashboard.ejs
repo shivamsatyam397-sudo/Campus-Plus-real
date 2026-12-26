@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<div class="row between">
+  <h1>Welcome, <%= currentUser.name %></h1>
+  <a class="btn" href="/issues/new">Report an Issue</a>
+</div>
+
+<section class="stats">
+  <div class="card stat"><strong><%= stats.total %></strong>Total</div>
+  <div class="card stat"><strong><%= stats.pending %></strong>Pending</div>
+  <div class="card stat"><strong><%= stats.active %></strong>Being worked on</div>
+  <div class="card stat"><strong><%= stats.resolved %></strong>Resolved</div>
+</section>
+
+<h2><%= currentUser.role === 'staff' ? 'Assigned to me' : currentUser.role === 'admin' ? 'All reports' : 'My reports' %></h2>
+<div class="grid">
+  <% issues.forEach(issue => { %><%- include('partials/issue-card', { issue }) %><% }) %>
+</div>
+<% if (!issues.length) { %><p class="muted">Nothing here yet.</p><% } %>
+
+<h2>My activities</h2>
+<ul class="card list">
+  <% activities.forEach(a => { %>
+    <li><a href="/issues/<%= a.issue_id %>"><%= a.title %></a>
+      <span class="muted small"><%= a.what.replace(/(reported|assigned|in_progress|resolved|rejected)$/, s => statusLabels[s]) %> &middot; <%= formatDate(a.at) %></span></li>
+  <% }) %>
+  <% if (!activities.length) { %><li class="muted">No activity yet.</li><% } %>
+</ul>
+
+<h2>Recent campus complaints</h2>
+<div class="grid">
+  <% recent.forEach(issue => { %><%- include('partials/issue-card', { issue }) %><% }) %>
+</div>
+<%- include('partials/footer') %>

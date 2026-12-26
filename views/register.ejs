@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<form class="card form narrow" method="post" action="/register">
+  <h1>Create account</h1>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Full name<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+  <label>Email<input type="email" name="email" required maxlength="150" autocomplete="email"></label>
+  <label>Password (10+ characters)<input type="password" name="password" required minlength="10" maxlength="72" autocomplete="new-password"></label>
+  <button class="btn">Register</button>
+  <p class="muted">Already registered? <a href="/login">Login</a></p>
+</form>
+<%- include('partials/footer') %>

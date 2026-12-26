@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+<article class="card">
+  <div class="row">
+    <span class="badge <%= issue.status %>"><%= statusLabels[issue.status] %></span>
+    <span class="badge priority-<%= issue.priority %>"><%= issue.priority %></span>
+  </div>
+  <h1><%= issue.title %></h1>
+  <p class="muted"><%= issue.category %> &middot; <%= issue.location %> &middot; by <%= issue.creator_name %> &middot; <%= formatDate(issue.created_at) %></p>
+
+  <% if (issue.status !== 'rejected') { %>
+    <% const steps = ['reported', 'assigned', 'in_progress', 'resolved']; %>
+    <ol class="steps">
+      <% steps.forEach((s, i) => { %>
+        <li class="<%= i <= steps.indexOf(issue.status) ? 'done' : '' %>"><%= statusLabels[s] %></li>
+      <% }) %>
+    </ol>
+  <% } %>
+
+  <p class="pre"><%= issue.description %></p>
+  <% if (issue.image_name) { %><img class="photo" src="/issues/<%= issue.id %>/image" alt="Photo of the issue"><% } %>
+  <p>Assigned to: <strong><%= issue.assignee_name || 'Not assigned' %></strong></p>
+
+  <div class="row">
+    <form method="post" action="/issues/<%= issue.id %>/support">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn <%= supported ? 'outline' : '' %>"><%= supported ? 'Supported' : 'Support' %> (<%= issue.support_count %>)</button>
+    </form>
+    <form method="post" action="/issues/<%= issue.id %>/volunteer">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn <%= volunteered ? 'outline' : '' %>"><%= volunteered ? 'Leave volunteering' : 'Volunteer' %> (<%= issue.volunteer_count %>)</button>
+    </form>
+  </div>
+  <% if (volunteers.length) { %><p class="muted small">Volunteers: <%= volunteers.map(v => v.name).join(', ') %></p><% } %>
+</article>
+
+<% if (currentUser.role === 'admin') { %>
+  <form class="card form" method="post" action="/issues/<%= issue.id %>/assign">
+    <h2>Assign staff</h2>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <select name="staff_id" aria-label="Staff member">
+      <option value="">Not assigned</option>
+      <% staff.forEach(s => { %><option value="<%= s.id %>" <%= issue.assigned_to === s.id ? 'selected' : '' %>><%= s.name %></option><% }) %>
+    </select>
+    <button class="btn">Save assignment</button>
+  </form>
+<% } %>
+
+<% if (canUpdate) { %>
+  <form class="card form" method="post" action="/issues/<%= issue.id %>/status">
+    <h2>Update status</h2>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <select name="status" aria-label="Status">
+      <% Object.entries(statusLabels).forEach(([value, label]) => { %>
+        <option value="<%= value %>" <%= issue.status === value ? 'selected' : '' %>><%= label %></option>
+      <% }) %>
+    </select>
+    <input name="note" maxlength="500" placeholder="Note (optional)" aria-label="Note">
+    <button class="btn">Update</button>
+  </form>
+<% } %>
+
+<h2>History</h2>
+<ul class="card list">
+  <% history.forEach(h => { %>
+    <li><strong><%= statusLabels[h.new_status] %></strong> <%= h.note || '' %>
+      <span class="muted small"><%= h.name %> &middot; <%= formatDate(h.created_at) %></span></li>
+  <% }) %>
+</ul>
+
+<h2>Comments</h2>
+<ul class="card list">
+  <% comments.forEach(c => { %>
+    <li><strong><%= c.name %></strong> <span class="muted small">(<%= c.role %>) <%= formatDate(c.created_at) %></span>
+      <p class="pre"><%= c.message %></p></li>
+  <% }) %>
+  <% if (!comments.length) { %><li class="muted">No comments yet.</li><% } %>
+</ul>
+<form class="card form" method="post" action="/issues/<%= issue.id %>/comments">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Add a comment<textarea name="message" rows="3" required maxlength="1000"></textarea></label>
+  <button class="btn">Post comment</button>
+</form>
+<%- include('partials/footer') %>
